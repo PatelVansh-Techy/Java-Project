@@ -1,51 +1,61 @@
 # Timetable Management System (Java)
 
-A console-based Java project that collects subject and faculty details for B.Tech CE and IT departments, then generates and displays a weekday timetable with theory periods, lab slots, and a lunch break.
+A command-line timetable generator for two academic departments: **B.Tech CE** and **B.Tech IT**. It collects subject, faculty, and lab-frequency details, then builds a Monday-to-Friday timetable.
 
 ## Features
-- Collects subjects and faculty names for CE and IT.
-- Records whether a subject has a lab and the requested weekly lab frequency.
-- Generates a Monday-to-Friday timetable.
-- Includes a fixed lunch break and a dedicated lab period.
-- Assigns available classroom labels to theory periods.
-- Displays the generated timetable in a formatted console layout.
 
-## Tech Stack
-- Java
-- Java Collections Framework (List, Map, Set)
-- Console input with Scanner
+- Interactive input for both departments.
+- Validates subject counts, non-empty names, yes/no answers, and lab frequency.
+- Rejects duplicate subject names within a department.
+- Generates four theory periods, one lunch break, and one lab period per weekday.
+- Rotates theory subjects through the available periods.
+- Reuses classrooms across different periods while preventing the same classroom from being assigned to both departments in one period.
+- Spreads requested lab sessions across the five weekdays.
+- Prevents the same lab room from being assigned to both departments on the same day.
+- Flags a faculty double-booking instead of silently assigning that faculty to two departments in the same period.
 
-## Requirements
-- JDK 8 or later
-- Terminal / command prompt
+## Tech stack
+
+- Java (JDK 8+)
+- Java Collections Framework
+- Console input with `Scanner`
 
 ## Run locally
-From the repository root:
+
+Open Terminal in the repository folder:
 
 ```bash
 javac TimetableSystem.java
 java TimetableSystem
 ```
 
-Follow the prompts to enter the CE and IT subjects, lab requirements, weekly lab frequency, and faculty names.
+Enter the subject details when prompted. Lab frequency must be between 1 and 5. Since the timetable has one lab period per weekday, each department can request at most five lab sessions per week.
 
 ## Project structure
+
 ```text
 Java-Project/
 ├── README.md
 └── TimetableSystem.java
 ```
 
-## Current limitations
-This is an educational timetable generator, not a production scheduling solver. The current implementation uses shuffled subject lists and random lab-room assignment. It does not yet guarantee all real-world constraints such as faculty availability, room capacity, duplicate faculty assignments across departments, or globally optimal scheduling. Review and test generated schedules before using them operationally.
+## Scheduling rules and limitations
 
-## Future improvements
-- Add input validation for subject counts and lab frequencies.
-- Prevent lab-room conflicts between departments in the same time slot.
-- Reuse classrooms across different time slots while preventing same-slot collisions.
-- Add faculty availability and workload constraints.
-- Add automated tests for scheduling rules.
-- Add CSV or PDF export.
+- The timetable is a learning-project scheduler, not a complete university timetabling solver.
+- It does not model faculty availability outside the entered assignments, room capacity, student-group clashes, holidays, or preferred teaching times.
+- When both departments need the same faculty in the same slot, the affected cell is marked for manual review. The program does not automatically reschedule that class to another period.
+- Theory subjects rotate through the periods; this is not an optimization algorithm and does not guarantee an ideal weekly distribution.
+
+Review the generated timetable before using it for real academic operations.
+
+## Possible next improvements
+
+- Add automated tests for scheduling constraints.
+- Add faculty availability and workload management.
+- Add automatic conflict resolution and rescheduling.
+- Export timetables to CSV or PDF.
+- Add a graphical user interface.
 
 ## Author
+
 Created as a Java learning project.
