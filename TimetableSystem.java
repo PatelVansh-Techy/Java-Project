@@ -50,13 +50,8 @@ public class TimetableSystem {
         }
 
         List<Subject> theorySubjects() {
-            List<Subject> result = new ArrayList<>();
-            for (Subject subject : subjects) {
-                if (!subject.hasLab()) result.add(subject);
-            }
-            // Lab subjects can also have theory classes.
-            if (result.isEmpty()) result.addAll(subjects);
-            return result;
+            // Every subject can have theory periods, whether or not it has a lab.
+            return new ArrayList<>(subjects);
         }
 
         int totalLabSessions() {
@@ -227,11 +222,20 @@ public class TimetableSystem {
         if (total == 0) return null;
 
         // Spread the requested lab sessions across the available weekdays.
-        int targetPosition = (int) Math.floor((day + 0.5) * total / DAYS.length);
+        int sessionIndex = -1;
+        for (int i = 0; i < total; i++) {
+            int scheduledDay = (int) Math.floor((i + 0.5) * DAYS.length / total);
+            if (scheduledDay == day) {
+                sessionIndex = i;
+                break;
+            }
+        }
+        if (sessionIndex < 0) return null;
+
         int running = 0;
         for (Subject subject : department.subjects) {
             running += subject.labSessions;
-            if (targetPosition < running) return subject;
+            if (sessionIndex < running) return subject;
         }
         return null;
     }
